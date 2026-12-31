@@ -1,0 +1,12 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg.bak
+# Build output
+build/
+*.apk
+*.aab
+*.log
+# OS
+.DS_Store
+Thumbs.db
