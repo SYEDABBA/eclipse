@@ -1,9 +1,19 @@
 # PROJECT STATUS — ECLIPSE
 
-Updated: 31 December 2026 (Day 0, pre-window)
-Build: **v0.1.0, build 1 "Threshold"** · package `com.syedabba.eclipse` · arm64-v8a · 23.1 MB
+Updated: 1 January 2027 (Day 1)
+Build: **v0.2.0, build 2 "Watchtower"** · package `com.syedabba.eclipse` · arm64-v8a · 22.01 MB
 APK: https://github.com/SYEDABBA/eclipse/releases/download/apk-latest/eclipse.apk
 Repo: https://github.com/SYEDABBA/eclipse
+
+## Build 2 (1 Jan 2027) adds
+
+- Camera collision proxies: trees are MultiMeshes and cannot collide, so cheap cylinder blockers are
+  rebuilt around the player every 6 m on a camera-only layer. The third-person camera now pulls in
+  instead of passing through a trunk or canopy. Verified in a software-rendered run.
+- Performance overlay: frame time (ms), 1% low frame time, static memory (MB), draw calls and object
+  count, all from real engine values, so a device test produces numbers instead of impressions.
+- Version identity in the APK manifest: versionName `0.2.0`, package `com.syedabba.eclipse` (read back
+  from the shipped APK, not from the source).
 
 ## Verified in this build
 
