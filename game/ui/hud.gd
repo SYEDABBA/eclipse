@@ -6,6 +6,7 @@ const BuildInfo := preload("res://core/build_info.gd")
 
 var _build_label: Label
 var _stats_label: Label
+var _perf_label: Label
 var _status_label: Label
 var _hint_label: Label
 var _quality_button: Button
@@ -14,6 +15,13 @@ var _status_timer := 0.0
 var _fps_window := 0.0
 var _fps_frames := 0
 var _fps := 0.0
+var _frame_samples: Array[float] = []
+const FRAME_SAMPLE_COUNT := 180
+var _frame_ms := 0.0
+var _frame_ms_low := 0.0
+var _mem_mb := 0.0
+var _draw_calls := 0
+var _objects := 0
 
 func _ready() -> void:
 	layer = 5
@@ -29,8 +37,11 @@ func _ready() -> void:
 	_stats_label = _make_label(root, 14, Color(0.72, 0.80, 0.92))
 	_stats_label.position = Vector2(18, 38)
 
+	_perf_label = _make_label(root, 14, Color(0.62, 0.86, 0.78))
+	_perf_label.position = Vector2(18, 58)
+
 	_status_label = _make_label(root, 22, Color(0.35, 0.95, 0.95))
-	_status_label.position = Vector2(18, 62)
+	_status_label.position = Vector2(18, 82)
 	_status_label.text = ""
 
 	_hint_label = _make_label(root, 13, Color(0.66, 0.70, 0.80))
@@ -73,6 +84,24 @@ func _on_quality_pressed() -> void:
 	_quality_button.text = "GFX: " + GameState.preset_name()
 
 func _process(delta: float) -> void:
+	# Frame timing from real deltas, including the 1% low that actually decides
+	# whether a phone feels smooth. These are the numbers reported for a device test.
+	_frame_samples.append(delta * 1000.0)
+	if _frame_samples.size() > FRAME_SAMPLE_COUNT:
+		_frame_samples.pop_front()
+	if _frame_samples.size() >= 30:
+		var total := 0.0
+		for v in _frame_samples:
+			total += v
+		_frame_ms = total / float(_frame_samples.size())
+		var sorted := _frame_samples.duplicate()
+		sorted.sort()
+		var idx := int(float(sorted.size()) * 0.99)
+		_frame_ms_low = sorted[clampi(idx, 0, sorted.size() - 1)]
+	_mem_mb = float(OS.get_static_memory_usage()) / 1048576.0
+	_draw_calls = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
+	_objects = int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME))
+
 	_fps_window += delta
 	_fps_frames += 1
 	if _fps_window >= 0.5:
@@ -84,6 +113,11 @@ func _process(delta: float) -> void:
 		_status_timer -= delta
 		if _status_timer <= 0.0 and _status_label != null:
 			_status_label.text = ""
+
+	if _perf_label != null:
+		_perf_label.text = "frame %.1f ms  |  1%% low %.1f ms  |  mem %.0f MB  |  draws %d  |  objects %d" % [
+			_frame_ms, _frame_ms_low, _mem_mb, _draw_calls, _objects,
+		]
 
 	if _stats_label != null:
 		_stats_label.text = "FPS %d  |  GFX %s  |  dist %dm  |  %s" % [
