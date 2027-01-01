@@ -84,6 +84,8 @@ func _parse_cli() -> void:
 		_shot_frames = maxi(_shot_frames, 2)
 
 func _process(_delta: float) -> void:
+	if world != null and player != null:
+		world.update_camera_proxies(player.global_position)
 	if _shot_frames <= 0:
 		return
 	_shot_frames -= 1
