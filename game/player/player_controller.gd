@@ -103,7 +103,7 @@ func _build_camera() -> void:
 	_spring.name = "SpringArm"
 	_spring.spring_length = 3.9
 	_spring.margin = 0.25
-	_spring.collision_mask = 1
+	_spring.collision_mask = 1 | 8
 	var probe := SphereShape3D.new()
 	probe.radius = 0.28
 	_spring.shape = probe
