@@ -1,5 +1,19 @@
 # DEVELOPMENT LOG
 
+## Day 1 — 1 January 2027
+
+- Visual target pack approved by Syed at 09:41 IST. Art direction is now the reference for all art work.
+- Build 2 "Watchtower" shipped: camera collision proxies around nearby trees (camera-only layer 8,
+  cylinder blockers rebuilt every 6 m of player travel), performance overlay (frame time, 1% low,
+  memory, draw calls, objects), version bumped to 0.2.0 in both the build id and the export preset.
+- Verified: headless run clean, software-rendered run produces screenshots with the overlay live,
+  APK manifest reads back versionName 0.2.0, package com.syedabba.eclipse, signed.
+- Found while testing: a player placed *inside* a tree cluster still gets a blocked camera, because
+  the player has no tree collision at all. Logged as bug #7; fix is to put the same proxies on the
+  player-collision layer on Day 2.
+- Still no physical device test. All frame numbers in screenshots come from software OpenGL on a
+  build box and are not device measurements.
+
 ## Day 0 — 31 December 2026
 
 - Read the full 39-day spec. Audit of prior work: `SYEDABBA/slide-runner` (Godot 4.3 + GitHub
