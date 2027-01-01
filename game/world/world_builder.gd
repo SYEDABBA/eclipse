@@ -23,6 +23,12 @@ const COL_RIFT := Color(0.25, 0.95, 0.95)
 var _ridge: FastNoiseLite
 var _detail: FastNoiseLite
 var _rng := RandomNumberGenerator.new()
+var _trees: Array[Transform3D] = []
+var _proxy_root: Node3D
+var _proxy_anchor := Vector3(1.0e9, 0.0, 0.0)
+const PROXY_RADIUS := 30.0
+const PROXY_REBUILD_DISTANCE := 6.0
+const CAMERA_BLOCK_LAYER := 8
 var _env: Environment
 var _sun: DirectionalLight3D
 
@@ -214,6 +220,42 @@ func _scatter_props() -> void:
 	_build_multimesh("CanopyLow", _canopy_mesh(1.95, 3.6), trees, Vector3(0.0, 3.2, 0.0), canopy_colors)
 	_build_multimesh("CanopyHigh", _canopy_mesh(1.35, 3.2), trees, Vector3(0.0, 5.4, 0.0), canopy_colors)
 	_build_multimesh("Rocks", _rock_mesh(), rocks, Vector3.ZERO)
+	_trees = trees
+
+func update_camera_proxies(player_pos: Vector3) -> void:
+	# Trees are drawn as MultiMeshes, which cannot collide. Rather than paying for a
+	# body per tree, keep cheap cylinder blockers only around the player so the
+	# third-person camera cannot slide inside a trunk or canopy.
+	if _proxy_root == null:
+		_proxy_root = Node3D.new()
+		_proxy_root.name = "CameraProxies"
+		add_child(_proxy_root)
+	if player_pos.distance_to(_proxy_anchor) < PROXY_REBUILD_DISTANCE:
+		return
+	_proxy_anchor = player_pos
+	for child in _proxy_root.get_children():
+		child.queue_free()
+	var shape := CylinderShape3D.new()
+	shape.radius = 1.85
+	shape.height = 9.0
+	var count := 0
+	for xf in _trees:
+		var pos := xf.origin
+		if absf(pos.x - player_pos.x) > PROXY_RADIUS or absf(pos.z - player_pos.z) > PROXY_RADIUS:
+			continue
+		if pos.distance_to(player_pos) > PROXY_RADIUS:
+			continue
+		var body := StaticBody3D.new()
+		body.collision_layer = CAMERA_BLOCK_LAYER
+		body.collision_mask = 0
+		var cs := CollisionShape3D.new()
+		cs.shape = shape
+		cs.position = Vector3(0.0, 4.4, 0.0)
+		body.add_child(cs)
+		body.position = pos
+		_proxy_root.add_child(body)
+		count += 1
+	print("[ECLIPSE] camera proxies: %d trees near player" % count)
 
 func _build_multimesh(node_name: String, mesh: Mesh, transforms: Array, offset: Vector3, colors: Array = []) -> void:
 	if transforms.is_empty():
