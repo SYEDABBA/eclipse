@@ -87,6 +87,7 @@ func _build_camera() -> void:
 	_camera = Camera3D.new()
 	_camera.name = "Camera"
 	_camera.fov = 70.0
+	_camera.h_offset = 0.45
 	_camera.near = 0.1
 	_camera.far = 400.0
 	_camera.current = true
@@ -181,6 +182,10 @@ func _physics_process(delta: float) -> void:
 		var accel := GROUND_ACCEL if is_on_floor() else AIR_ACCEL
 		velocity.x = move_toward(velocity.x, target.x, accel * delta * target_speed)
 		velocity.z = move_toward(velocity.z, target.z, accel * delta * target_speed)
+
+	# Keep the camera out of the hero's back: never let the spring arm collapse fully.
+	if _camera != null and _spring != null:
+		_camera.position.z = clampf(_spring.get_hit_length(), 1.35, _spring.spring_length)
 
 	var before := global_position
 	move_and_slide()
