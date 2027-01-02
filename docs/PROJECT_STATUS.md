@@ -1,9 +1,21 @@
 # PROJECT STATUS — ECLIPSE
 
-Updated: 1 January 2027 (Day 1)
-Build: **v0.2.0, build 2 "Watchtower"** · package `com.syedabba.eclipse` · arm64-v8a · 22.01 MB
+Updated: 2 January 2027 (Day 2)
+Build: **v0.3.0, build 3 "First Body"** · package `com.syedabba.eclipse` · arm64-v8a
 APK: https://github.com/SYEDABBA/eclipse/releases/download/apk-latest/eclipse.apk
 Repo: https://github.com/SYEDABBA/eclipse
+
+## Build 3 (2 Jan 2027) adds
+
+- The capsule proxy is gone. The player is now a rigged humanoid: the CC0 Quaternius Universal
+  Animation Library mannequin (43 clips, CC0 1.0, licence file in the asset folder), restyled into
+  the ECLIPSE palette (indigo cloth, dark steel joints with a cyan emissive trim).
+- Locomotion state machine (`player/hero_visual.gd`): Idle / Walk / Jog / Sprint by speed, Jump on
+  take-off, Land on touchdown, Roll on dash, Hit reaction available. Clips are blended, loops marked
+  as looping.
+- QA walk mode (`--walk=N`) so a build can be driven forward for screenshot evidence without a human.
+- Verified locally: headless run clean, the rig imports, the state machine plays (idle after walking,
+  30 m travelled in the capture), materials render.
 
 ## Build 2 (1 Jan 2027) adds
 
