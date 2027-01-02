@@ -80,6 +80,12 @@ jobs:
             exit 1
           fi
 
+      - name: Controller self-test
+        run: |
+          cd game
+          godot --headless --quit-after 300 -- --selftest 2>&1 | tee selftest.log | grep -E "SELFTEST" || true
+          grep -q "SELFTEST.*PASS" selftest.log || { echo "::error::controller self-test did not pass"; exit 1; }
+
       - name: Export release APK
         run: |
           mkdir -p build
