@@ -254,6 +254,22 @@ func update_camera_proxies(player_pos: Vector3) -> void:
 		body.add_child(cs)
 		body.position = pos
 		_proxy_root.add_child(body)
+
+		# Trunk collision for the player too, but never right on top of the player:
+		# a body created around the player would trap them inside geometry.
+		if pos.distance_to(player_pos) > 1.4:
+			var trunk := StaticBody3D.new()
+			trunk.collision_layer = 1
+			trunk.collision_mask = 0
+			var tcs := CollisionShape3D.new()
+			var tshape := CylinderShape3D.new()
+			tshape.radius = 0.45
+			tshape.height = 5.0
+			tcs.shape = tshape
+			tcs.position = Vector3(0.0, 2.5, 0.0)
+			trunk.add_child(tcs)
+			trunk.position = pos
+			_proxy_root.add_child(trunk)
 		count += 1
 	print("[ECLIPSE] camera proxies: %d trees near player" % count)
 
