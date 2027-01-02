@@ -1,5 +1,23 @@
 # DEVELOPMENT LOG
 
+## Day 2 — 2 January 2027
+
+- Hero asset sourced: Quaternius Universal Animation Library (CC0 1.0), 43 clips on a universal
+  humanoid rig, 7.6 MB GLB. Licence text is stored next to the asset. Downloaded from a public
+  mirror after the official site's download button turned out to be an itch.io popup flow; licence
+  verified from the pack's own License.txt (CC0 1.0) and the CC0 link on quaternius.com.
+- Replaced the capsule proxy with the rigged body and built the locomotion state machine:
+  Idle / Walk / Jog / Sprint by horizontal speed, Jump_Start on take-off, Jump_Land on touchdown,
+  Roll on dash, Hit_Chest wired for later damage.
+- Restyled the mannequin into the approved palette; joints carry a faint cyan emission so the
+  silhouette reads in dusk light.
+- Added `--walk=N` QA driving so animation state can be captured in screenshots.
+- Build 3 "First Body" shipped (v0.3.0). Verified: headless run clean, hero imports and animates,
+  APK builds and publishes.
+- Still open: trees have no collision for the player (bug #7), so walking into the forest lets the
+  camera collapse against the hero; evidence captures inside dense forest are unusable.
+- Still no device test.
+
 ## Day 1 — 1 January 2027
 
 - Visual target pack approved by Syed at 09:41 IST. Art direction is now the reference for all art work.
