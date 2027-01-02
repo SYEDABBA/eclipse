@@ -34,6 +34,11 @@ func _ready() -> void:
 		return
 	var body := packed.instantiate()
 	body.name = "HeroBody"
+	# The CC0 mannequin is authored facing +Z (toes and chest point +Z). Godot's forward is -Z,
+	# and the controller turns the visual toward its movement direction assuming -Z forward.
+	# Without this flip the hero runs away from the camera while facing it, which reads as
+	# "the stick is inverted". Proven by the --selftest check in game_root.
+	body.rotation.y = PI
 	add_child(body)
 	_restyle(body)
 	_anim = body.find_child("AnimationPlayer", true, false) as AnimationPlayer

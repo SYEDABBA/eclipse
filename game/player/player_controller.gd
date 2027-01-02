@@ -199,6 +199,16 @@ func _physics_process(delta: float) -> void:
 		var desired := atan2(-wish.x, -wish.z)
 		_visual.rotation.y = lerp_angle(_visual.rotation.y, desired, clampf(TURN_SPEED * delta, 0.0, 1.0))
 
+func debug_wish() -> Vector3:
+	return _wish_direction()
+
+func get_camera_forward() -> Vector3:
+	# Horizontal forward of the camera, i.e. the direction "up" on the stick should move.
+	return Vector3(-sin(_yaw), 0.0, -cos(_yaw))
+
+func get_facing() -> Vector3:
+	return -_visual.global_transform.basis.z
+
 func set_yaw_degrees(deg: float) -> void:
 	_yaw = deg_to_rad(deg)
 	_apply_camera_rotation()
