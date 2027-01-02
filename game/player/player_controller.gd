@@ -21,6 +21,8 @@ const PITCH_MIN := -1.15
 const PITCH_MAX := 0.5
 const KEY_LOOK_SPEED := 2.6
 
+const HeroVisual := preload("res://player/hero_visual.gd")
+
 signal state_changed(text: String)
 
 var move_input := Vector2.ZERO
@@ -36,6 +38,7 @@ var _pivot: Node3D
 var _spring: SpringArm3D
 var _camera: Camera3D
 var _core_mat: StandardMaterial3D
+var _hero
 
 func _ready() -> void:
 	collision_layer = 2
@@ -59,39 +62,10 @@ func _build_body() -> void:
 	_visual.name = "Visual"
 	add_child(_visual)
 
-	var body_mesh := CapsuleMesh.new()
-	body_mesh.radius = 0.42
-	body_mesh.height = 1.8
-	body_mesh.radial_segments = 16
-	body_mesh.rings = 6
-	var body_mat := StandardMaterial3D.new()
-	body_mat.albedo_color = Color(0.17, 0.21, 0.32)
-	body_mat.metallic = 0.35
-	body_mat.roughness = 0.38
-	body_mesh.material = body_mat
-	var body_node := MeshInstance3D.new()
-	body_node.name = "BodyProxy"
-	body_node.mesh = body_mesh
-	body_node.position = Vector3(0.0, 0.9, 0.0)
-	_visual.add_child(body_node)
+	_hero = HeroVisual.new()
+	_hero.name = "HeroVisual"
+	_visual.add_child(_hero)
 
-	# Chest core: the only emissive part, so facing and lighting are readable in a build.
-	var core := SphereMesh.new()
-	core.radius = 0.13
-	core.height = 0.26
-	core.radial_segments = 12
-	core.rings = 6
-	_core_mat = StandardMaterial3D.new()
-	_core_mat.albedo_color = Color(0.3, 0.95, 0.95)
-	_core_mat.emission_enabled = true
-	_core_mat.emission = Color(0.25, 0.95, 0.95)
-	_core_mat.emission_energy_multiplier = 2.5
-	core.material = _core_mat
-	var core_node := MeshInstance3D.new()
-	core_node.name = "Core"
-	core_node.mesh = core
-	core_node.position = Vector3(0.0, 1.15, -0.3)
-	_visual.add_child(core_node)
 
 func _build_camera() -> void:
 	_pivot = Node3D.new()
@@ -146,6 +120,8 @@ func request_dash() -> void:
 	_dash_dir = dir.normalized()
 	_dash_time_left = DASH_TIME
 	_dash_cd_left = DASH_COOLDOWN
+	if _hero != null:
+		_hero.play_roll()
 	state_changed.emit("VOID STEP")
 
 func _wish_direction() -> Vector3:
@@ -209,6 +185,10 @@ func _physics_process(delta: float) -> void:
 	var before := global_position
 	move_and_slide()
 	GameState.distance_travelled += before.distance_to(global_position)
+
+	if _hero != null:
+		var horiz := Vector2(velocity.x, velocity.z).length()
+		_hero.set_locomotion(horiz, is_on_floor(), wish.length() > 0.05)
 
 	if wish.length() > 0.05:
 		var desired := atan2(-wish.x, -wish.z)
