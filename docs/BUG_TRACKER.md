@@ -12,6 +12,7 @@
 | #8 | low | camera | If the player is spawned inside a tree cluster, the spring arm collapses to near zero | open |
 | #9 | medium | camera | Near trees the spring arm pulls all the way in, producing close-up frames | fixed in build 4 (camera z clamped to 1.35 m minimum, 0.45 m shoulder offset) |
 | #10 | low | world | No world boundary: walking past the 160 m terrain edge drops the player into the void | open |
+| #11 | critical | controls | Reported on device: hero appears to move backwards when the stick is pushed forward | fixed in build 5 (hero mesh flipped to Godot -Z forward) + CI self-test |
 
 Fixed: MultiMesh `use_colors` set after `instance_count` (engine error, no instance colours);
 `StandardMaterial3D.specular` is not a Godot 4 property (warning, removed); missing `game_root.gd`
