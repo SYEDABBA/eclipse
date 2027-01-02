@@ -8,9 +8,9 @@
 | #4 | low | tooling | Web upload flow creates `name (2).ext` duplicates when re-uploading a changed file | workaround: rename in the editor |
 | #5 | medium | perf | No device measurement yet; all FPS numbers so far are software-rendered | blocked on phone test |
 | #6 | low | ui | HUD hint line overlaps the touch button area on very short screens | open |
-| #7 | high | physics | Trees have no collision for the player; walking into a trunk puts the camera inside geometry even with proxies | open — Day 2 |
+| #7 | high | physics | Trees have no collision for the player; walking into a trunk puts the camera inside geometry even with proxies | fixed in build 4 (trunk proxies on layer 1, skipped within 1.4 m of the player) |
 | #8 | low | camera | If the player is spawned inside a tree cluster, the spring arm collapses to near zero | open |
-| #9 | medium | camera | Near trees the spring arm now pulls all the way in, producing close-up frames; needs a minimum distance + shoulder offset | open |
+| #9 | medium | camera | Near trees the spring arm pulls all the way in, producing close-up frames | fixed in build 4 (camera z clamped to 1.35 m minimum, 0.45 m shoulder offset) |
 | #10 | low | world | No world boundary: walking past the 160 m terrain edge drops the player into the void | open |
 
 Fixed: MultiMesh `use_colors` set after `instance_count` (engine error, no instance colours);
