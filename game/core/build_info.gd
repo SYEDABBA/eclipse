@@ -2,10 +2,10 @@ extends RefCounted
 ## Single source of truth for build identity. Bumped for every shipped build.
 
 const PROJECT := "ECLIPSE: The Last Reality"
-const VERSION := "0.2.0"
-const BUILD := 2
-const CODENAME := "Watchtower"
-const MILESTONE := "Day 1 - camera collision proxies, performance instrumentation"
+const VERSION := "0.3.0"
+const BUILD := 3
+const CODENAME := "First Body"
+const MILESTONE := "Day 2 - rigged hero with locomotion animation state machine"
 const REPO := "https://github.com/SYEDABBA/eclipse"
 
 static func label() -> String:

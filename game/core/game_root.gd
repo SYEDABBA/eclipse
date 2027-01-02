@@ -23,6 +23,7 @@ var _spawn_at := Vector2.ZERO
 var _has_spawn := false
 var _look_at := Vector2.ZERO
 var _has_look := false
+var _qa_walk := 0
 
 func _ready() -> void:
 	_parse_cli()
@@ -75,6 +76,8 @@ func _parse_cli() -> void:
 			if parts.size() == 2:
 				_spawn_at = Vector2(float(parts[0]), float(parts[1]))
 				_has_spawn = true
+		elif arg.begins_with("--walk="):
+			_qa_walk = int(arg.substr(7))
 		elif arg.begins_with("--look="):
 			var lparts := arg.substr(7).split(",")
 			if lparts.size() == 2:
@@ -86,6 +89,11 @@ func _parse_cli() -> void:
 func _process(_delta: float) -> void:
 	if world != null and player != null:
 		world.update_camera_proxies(player.global_position)
+	if _qa_walk > 0 and player != null:
+		_qa_walk -= 1
+		player.set_move_input(Vector2(0.0, 1.0))
+		if _qa_walk == 0:
+			player.set_move_input(Vector2.ZERO)
 	if _shot_frames <= 0:
 		return
 	_shot_frames -= 1
