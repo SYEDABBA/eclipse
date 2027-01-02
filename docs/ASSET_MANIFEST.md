@@ -10,7 +10,7 @@
 | Rift-shard landmark | Godot `BoxMesh` + emissive material | project-owned | with OmniLight |
 | Sky / fog | Godot `ProceduralSkyMaterial` + `Environment` | project-owned | no HDRI yet |
 | Icon | hand-authored SVG | project-owned | eclipse glyph |
-| Protagonist proxy | Godot `CapsuleMesh` | project-owned | placeholder, replaces Day 4–7 |
+| Hero body + 43 animation clips | Quaternius "Universal Animation Library" (`game/assets/characters/ual/UAL1_Standard.glb`) | **CC0 1.0** | rigged humanoid mannequin, 1.83 m, 43 clips (idle, walk, jog, sprint, jump start/loop/land, roll, sword attack, punch, hits, death, spells). Licence text kept at `game/assets/characters/ual/License.txt`. Restyled into the ECLIPSE palette; the sculpted Sera Vai body is still to come. |
 
 No third-party asset is shipped yet, so no third-party licence obligation exists yet.
 
