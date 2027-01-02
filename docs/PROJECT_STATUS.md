@@ -1,9 +1,19 @@
 # PROJECT STATUS — ECLIPSE
 
 Updated: 2 January 2027 (Day 2)
-Build: **v0.3.0, build 3 "First Body"** · package `com.syedabba.eclipse` · arm64-v8a
+Build: **v0.3.1, build 4 "Understory"** · package `com.syedabba.eclipse` · arm64-v8a
 APK: https://github.com/SYEDABBA/eclipse/releases/download/apk-latest/eclipse.apk
 Repo: https://github.com/SYEDABBA/eclipse
+
+## Build 4 (2 Jan 2027) adds
+
+- Trees now collide for the player: trunk proxies are created on the player layer alongside the
+  camera proxies, rebuilt every 6 m, and skipped within 1.4 m of the player so a body never appears
+  around them. Walking into the forest now stops at a trunk instead of passing through it.
+- Camera floor: the spring arm result is clamped to a 1.35 m minimum with a 0.45 m shoulder offset,
+  so dense trees no longer produce extreme close-ups of the hero's back.
+- Verified locally: same 40-frame forward walk now travels 18 m instead of 30 m (blocked by trunks),
+  and the hero stays framed.
 
 ## Build 3 (2 Jan 2027) adds
 
