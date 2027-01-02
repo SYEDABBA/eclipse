@@ -1,9 +1,23 @@
 # PROJECT STATUS — ECLIPSE
 
 Updated: 2 January 2027 (Day 2)
-Build: **v0.3.1, build 4 "Understory"** · package `com.syedabba.eclipse` · arm64-v8a
+Build: **v0.4.0, build 5 "True North"** · package `com.syedabba.eclipse` · arm64-v8a
 APK: https://github.com/SYEDABBA/eclipse/releases/download/apk-latest/eclipse.apk
 Repo: https://github.com/SYEDABBA/eclipse
+
+## Build 5 (2 Jan 2027) adds — from the first device test
+
+Syed installed build 3/4 and reported the hero "goes the wrong way" when the stick is pushed forward.
+Diagnosis: the movement maths was already correct (stick up produced a wish vector equal to the camera
+forward, verified numerically), but the CC0 mannequin is authored facing +Z while Godot's forward is
+-Z, so the hero ran away from the camera while facing it. It reads exactly as inverted controls.
+
+- Fixed by rotating the hero body 180° at load, with the reason recorded in code.
+- Added `--selftest`: drives the player forward, measures the displacement against the camera basis,
+  checks the hero's facing, and unit-checks all four stick axes. It now prints
+  `PASS: forward moves away from camera, hero faces that way, all four stick axes map to the camera basis`.
+- CI now runs that self-test and fails the build if it does not pass, so this cannot regress silently.
+- Verified: local PASS, CI step green, APK manifest reads versionName 0.4.0.
 
 ## Build 4 (2 Jan 2027) adds
 
